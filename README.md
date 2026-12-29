@@ -213,6 +213,21 @@ to 30 s, and the videos together, like the standalone audios together, at most 6
 rejected. Videos are read at 12.5 fps and resized to about 896x512 pixels in area, whatever the output resolution;
 images are fitted into the nearest of a set of aspect buckets and padded.
 
+### Inference with SGLang
+
+[SGLang Diffusion](https://github.com/sgl-project/sglang) supports multi-GPU inference for MAGI-2.
+
+For NVIDIA GPUs, pull the pre-built Docker image and mount the checkpoints above:
+
+```bash
+docker pull lmsysorg/sglang:dev-magi2
+docker run --rm -it --gpus all --ipc=host -p 127.0.0.1:30000:30000 \
+    -v "${MAGI2_CKPT_ROOT:-$PWD/ckpt}:/data/MAGI-2:ro" \
+    -e MODEL_PATH=/data/MAGI-2 lmsysorg/sglang:dev-magi2 bash
+```
+
+See the [MAGI-2 Cookbook](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) for inference examples, AMD ROCm setup, and benchmarks.
+
 ## Prompt enhancement
 
 The captions the model was trained on are long and structured, so a short hand-written prompt underuses it. Without
